@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Obat</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-align: center;
+            font-size: 0.9em;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-add {
+            background-color: #28a745;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .btn-add:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        .btn-edit {
+            background-color: #ffc107;
+            color: #333;
+            padding: 7px 12px;
+        }
+
+        .btn-edit:hover {
+            background-color: #e0a800;
+            transform: translateY(-1px);
+        }
+
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+            padding: 7px 12px;
+        }
+
+        .btn-delete:hover {
+            background-color: #c82333;
+            transform: translateY(-1px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            background-color: #fff;
+        }
+
+        th,
+        td {
+            border: 1px solid #e9ecef;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #e0e0e0;
+            color: #333;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tbody tr:hover {
+            background-color: #e2f0fb;
+        }
+
+        td {
+            font-size: 0.95em;
+        }
+
+        td a {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Daftar Obat Apotek</h1>
+
+        <p>
+            <a th:href="@{/obat/add}" class="btn btn-add">+ Tambah Obat</a>
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Kode</th>
+                    <th>Nama</th>
+                    <th>Kategori</th>
+                    <th>Stok</th>
+                    <th>Harga</th>
+                    <th>Supplier</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="obat : ${daftarObat}">
+                    <td th:text="${obat.kodeObat}">OB001</td>
+                    <td th:text="${obat.namaObat}">Paracetamol</td>
+                    <td th:text="${obat.kategori}">Analgesik</td>
+                    <td th:text="${obat.stok}">50</td>
+                    <td th:text="${'Rp' + #numbers.formatDecimal(obat.harga, 0, 'POINT', 2, 'COMMA')}">Rp2.000,00</td>
+                    <td th:text="${obat.namaSupplier}">PT Kimia Farma</td>
+                    <td>
+                        <a th:href="@{/obat/edit/{kode}(kode=${obat.kodeObat})}" class="btn btn-edit">Edit</a>
+                        <a th:href="@{/obat/delete/{kode}(kode=${obat.kodeObat})}" class="btn btn-delete"
+                            onclick="return confirm('Yakin ingin menghapus data ini?');">Hapus</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>
